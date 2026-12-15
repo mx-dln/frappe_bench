@@ -29,13 +29,17 @@ The local realtime service uses port 9001 because EnvKit occupies port 9000.
 
 On Linux or Ubuntu in WSL, install the runtime versions in `frappe-source.json`,
 Yarn, Git, MariaDB client/development libraries, and Bench. Then, outside this
-checkout, create a bench with this source:
+checkout, create a bench and copy this source snapshot into its Frappe app:
 
 ```bash
-bench init --frappe-path /absolute/path/to/frappe_bench_repo/apps/frappe \
-  --python python3.14 --skip-assets my-bench
+bench init --frappe-branch version-16 --python python3.14 --skip-assets my-bench
 cd my-bench
+cp -a /absolute/path/to/frappe_bench_repo/apps/frappe/. apps/frappe/
+bench setup requirements
 ```
+
+The source snapshot has no nested Git repository. Initializing Bench from the
+upstream branch first supplies the app metadata that Bench expects.
 
 Keep `bench start` running in one terminal so the bench's Redis services are
 available. In another terminal in `my-bench`, build assets and create a new site:
