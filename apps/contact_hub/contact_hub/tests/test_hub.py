@@ -227,3 +227,18 @@ class TestContactHub(unittest.TestCase):
         self.assertEqual(profile.owner,agent.user)
         frappe.set_user(agent.user)
         self.assertTrue(profile.has_permission('write'))
+
+    def test_configured_email_gets_an_inbox_without_replacing_custom_folders(self):
+        from contact_hub.email import ensure_inbox
+        self.config.email_address='imapuser@example.com'
+        self.config.email_account=None
+        self.config.save(ignore_permissions=True)
+        account=frappe.get_doc(dict(doctype='Email Account',email_id='imapuser@example.com',use_imap=1))
+        ensure_inbox(account)
+        self.assertEqual([(row.folder_name,row.append_to) for row in account.imap_folder],[('INBOX','Communication')])
+        account.imap_folder[0].folder_name='Custom Folder'
+        ensure_inbox(account)
+        self.assertEqual([row.folder_name for row in account.imap_folder],['Custom Folder'])
+        other=frappe.get_doc(dict(doctype='Email Account',email_id='unrelated@example.com',use_imap=1))
+        ensure_inbox(other)
+        self.assertFalse(other.imap_folder)
