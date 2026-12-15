@@ -1,0 +1,230 @@
+{
+  "issingle": 1,
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Communications Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    }
+  ],
+  "doctype": "DocType",
+  "name": "CH Settings",
+  "module": "Contact Hub",
+  "custom": 0,
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "fields": [
+    {
+      "fieldname": "sip_section",
+      "fieldtype": "Section Break",
+      "label": "Browser calling"
+    },
+    {
+      "fieldname": "sip_enabled",
+      "fieldtype": "Check",
+      "label": "Enable browser calling"
+    },
+    {
+      "fieldname": "sip_domain",
+      "fieldtype": "Data",
+      "label": "Sip Domain",
+      "description": "SIP domain supplied by your PBX."
+    },
+    {
+      "fieldname": "sip_wss_url",
+      "fieldtype": "Data",
+      "label": "Secure WebSocket URL",
+      "description": "wss://your-pbx.example/ws"
+    },
+    {
+      "fieldname": "country_code",
+      "fieldtype": "Data",
+      "label": "Country Code",
+      "default": "+63"
+    },
+    {
+      "fieldname": "sms_section",
+      "fieldtype": "Section Break",
+      "label": "SMS provider"
+    },
+    {
+      "fieldname": "sms_provider",
+      "fieldtype": "Select",
+      "label": "Sms Provider",
+      "options": "Disabled\nSemaphore\nGeneric JSON",
+      "default": "Disabled"
+    },
+    {
+      "fieldname": "sms_api_url",
+      "fieldtype": "Data",
+      "label": "SMS API URL"
+    },
+    {
+      "fieldname": "sms_sender",
+      "fieldtype": "Data",
+      "label": "Sender name or number"
+    },
+    {
+      "fieldname": "sms_auth_mode",
+      "fieldtype": "Select",
+      "label": "Sms Auth Mode",
+      "options": "Bearer\nBasic\nNone",
+      "default": "Bearer"
+    },
+    {
+      "fieldname": "sms_username",
+      "fieldtype": "Data",
+      "label": "Sms Username"
+    },
+    {
+      "fieldname": "sms_api_key",
+      "fieldtype": "Password",
+      "label": "SMS API key / password"
+    },
+    {
+      "fieldname": "sms_inbound_enabled",
+      "fieldtype": "Check",
+      "label": "Enable signed inbound SMS events"
+    },
+    {
+      "fieldname": "mail_section",
+      "fieldtype": "Section Break",
+      "label": "Email"
+    },
+    {
+      "fieldname": "email_address",
+      "fieldtype": "Data",
+      "label": "Email Address",
+      "options": "Email"
+    },
+    {
+      "fieldname": "email_account",
+      "fieldtype": "Link",
+      "label": "Email Account",
+      "options": "Email Account"
+    },
+    {
+      "fieldname": "recording_section",
+      "fieldtype": "Section Break",
+      "label": "Asterisk recording"
+    },
+    {
+      "fieldname": "recording_enabled",
+      "fieldtype": "Check",
+      "label": "Allow authorized call recording"
+    },
+    {
+      "fieldname": "agent_recording_enabled",
+      "fieldtype": "Check",
+      "label": "Allow agents to record their own calls"
+    },
+    {
+      "fieldname": "ami_host",
+      "fieldtype": "Data",
+      "label": "AMI host"
+    },
+    {
+      "fieldname": "ami_port",
+      "fieldtype": "Int",
+      "label": "Ami Port",
+      "default": "5039"
+    },
+    {
+      "fieldname": "ami_tls",
+      "fieldtype": "Check",
+      "label": "Verify AMI TLS connection",
+      "default": "1"
+    },
+    {
+      "fieldname": "ami_username",
+      "fieldtype": "Data",
+      "label": "Ami Username"
+    },
+    {
+      "fieldname": "ami_password",
+      "fieldtype": "Password",
+      "label": "Ami Password"
+    },
+    {
+      "fieldname": "webhook_section",
+      "fieldtype": "Section Break",
+      "label": "Provider events"
+    },
+    {
+      "fieldname": "webhook_secret",
+      "fieldtype": "Password",
+      "label": "Webhook signing secret"
+    },
+    {
+      "fieldname": "chat_section",
+      "fieldtype": "Section Break",
+      "label": "Website chat"
+    },
+    {
+      "fieldname": "chat_enabled",
+      "fieldtype": "Check",
+      "label": "Enable visitor chat"
+    },
+    {
+      "fieldname": "chat_welcome",
+      "fieldtype": "Small Text",
+      "label": "Chat Welcome",
+      "default": "Hello! How can we help?"
+    },
+    {
+      "fieldname": "stun_url",
+      "fieldtype": "Data",
+      "label": "STUN URL",
+      "description": "Optional. Use your own STUN service; no public server is used by default."
+    },
+    {
+      "fieldname": "turn_url",
+      "fieldtype": "Data",
+      "label": "TURN URL",
+      "description": "Optional NAT relay URL; credentials are configured per agent."
+    }
+  ],
+  "field_order": [
+    "sip_section",
+    "sip_enabled",
+    "sip_domain",
+    "sip_wss_url",
+    "country_code",
+    "sms_section",
+    "sms_provider",
+    "sms_api_url",
+    "sms_sender",
+    "sms_auth_mode",
+    "sms_username",
+    "sms_api_key",
+    "sms_inbound_enabled",
+    "mail_section",
+    "email_address",
+    "email_account",
+    "recording_section",
+    "recording_enabled",
+    "agent_recording_enabled",
+    "ami_host",
+    "ami_port",
+    "ami_tls",
+    "ami_username",
+    "ami_password",
+    "webhook_section",
+    "webhook_secret",
+    "chat_section",
+    "chat_enabled",
+    "chat_welcome",
+    "stun_url",
+    "turn_url"
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash"
+}

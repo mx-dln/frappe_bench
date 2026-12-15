@@ -58,3 +58,14 @@ Source comes from [Frappe](https://github.com/frappe/frappe) and retains its
 original [MIT license](apps/frappe/LICENSE). Follow the
 [official installation guide](https://docs.frappe.io/framework/user/en/installation)
 for system prerequisites.
+
+## Contact Hub
+
+`apps/contact_hub/` adds a unified Contact conversation panel, a Vue inbox,
+SIP.js browser softphone, configurable SMS adapters, native email integration,
+self-hosted visitor chat, role-based access, and audit records.
+
+See [Contact Hub setup](apps/contact_hub/README.md) for installation, connection
+settings, the Asterisk bridge, recording authorization, and checks. The app is
+installed on the local site. PBX/trunk, SMS gateway, and Gmail credentials still
+need configuration before real calls and external messages can be tested.

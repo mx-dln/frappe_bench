@@ -1,0 +1,60 @@
+{
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Communications Manager",
+      "read": 1
+    }
+  ],
+  "doctype": "DocType",
+  "name": "CH Audit",
+  "module": "Contact Hub",
+  "custom": 0,
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "fields": [
+    {
+      "fieldname": "actor",
+      "fieldtype": "Link",
+      "label": "Actor",
+      "options": "User",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "action",
+      "fieldtype": "Data",
+      "label": "Action",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "contact",
+      "fieldtype": "Link",
+      "label": "Contact",
+      "options": "Contact"
+    },
+    {
+      "fieldname": "interaction",
+      "fieldtype": "Link",
+      "label": "Interaction",
+      "options": "CH Interaction"
+    },
+    {
+      "fieldname": "details",
+      "fieldtype": "Small Text",
+      "label": "Details"
+    }
+  ],
+  "field_order": [
+    "actor",
+    "action",
+    "contact",
+    "interaction",
+    "details"
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash"
+}

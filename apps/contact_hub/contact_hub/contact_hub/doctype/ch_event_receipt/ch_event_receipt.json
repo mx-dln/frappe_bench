@@ -1,0 +1,47 @@
+{
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Communications Manager",
+      "read": 1
+    }
+  ],
+  "doctype": "DocType",
+  "name": "CH Event Receipt",
+  "module": "Contact Hub",
+  "custom": 0,
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "fields": [
+    {
+      "fieldname": "event_id",
+      "fieldtype": "Data",
+      "label": "Event Id",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "payload_hash",
+      "fieldtype": "Data",
+      "label": "Payload Hash",
+      "reqd": 1
+    },
+    {
+      "fieldname": "interaction",
+      "fieldtype": "Link",
+      "label": "Interaction",
+      "options": "CH Interaction"
+    }
+  ],
+  "field_order": [
+    "event_id",
+    "payload_hash",
+    "interaction"
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash"
+}

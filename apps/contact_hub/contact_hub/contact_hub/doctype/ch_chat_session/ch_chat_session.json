@@ -1,0 +1,74 @@
+{
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Communications Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    }
+  ],
+  "doctype": "DocType",
+  "name": "CH Chat Session",
+  "module": "Contact Hub",
+  "custom": 0,
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "fields": [
+    {
+      "fieldname": "contact",
+      "fieldtype": "Link",
+      "label": "Contact",
+      "options": "Contact",
+      "reqd": 1
+    },
+    {
+      "fieldname": "token_hash",
+      "fieldtype": "Data",
+      "label": "Token Hash",
+      "reqd": 1,
+      "unique": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "expires_at",
+      "fieldtype": "Datetime",
+      "label": "Expires At",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Open\nClosed",
+      "default": "Open"
+    },
+    {
+      "fieldname": "visitor_name",
+      "fieldtype": "Data",
+      "label": "Visitor Name"
+    },
+    {
+      "fieldname": "visitor_email",
+      "fieldtype": "Data",
+      "label": "Visitor Email",
+      "options": "Email"
+    }
+  ],
+  "field_order": [
+    "contact",
+    "token_hash",
+    "expires_at",
+    "status",
+    "visitor_name",
+    "visitor_email"
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash"
+}

@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+contact_hub/public/dist/
+*.egg-info/

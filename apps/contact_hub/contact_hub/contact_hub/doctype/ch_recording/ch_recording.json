@@ -1,0 +1,59 @@
+{
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Communications Manager",
+      "read": 1
+    },
+    {
+      "role": "Recording Supervisor",
+      "read": 1
+    }
+  ],
+  "doctype": "DocType",
+  "name": "CH Recording",
+  "module": "Contact Hub",
+  "custom": 0,
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "fields": [
+    {
+      "fieldname": "interaction",
+      "fieldtype": "Link",
+      "label": "Interaction",
+      "options": "CH Interaction",
+      "reqd": 1
+    },
+    {
+      "fieldname": "contact",
+      "fieldtype": "Link",
+      "label": "Contact",
+      "options": "Contact",
+      "reqd": 1
+    },
+    {
+      "fieldname": "recording_file",
+      "fieldtype": "Attach",
+      "label": "Recording File",
+      "reqd": 1
+    },
+    {
+      "fieldname": "authorized_by",
+      "fieldtype": "Link",
+      "label": "Authorized By",
+      "options": "User"
+    }
+  ],
+  "field_order": [
+    "interaction",
+    "contact",
+    "recording_file",
+    "authorized_by"
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash"
+}

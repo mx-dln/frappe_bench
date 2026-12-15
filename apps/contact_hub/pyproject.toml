@@ -1,0 +1,15 @@
+[build-system]
+requires = ["flit_core>=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "contact_hub"
+version = "0.1.0"
+description = "Unified contact communications for Frappe"
+authors = [{name = "mx-dln"}]
+requires-python = ">=3.14"
+dependencies = []
+license = {text = "MIT"}
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"

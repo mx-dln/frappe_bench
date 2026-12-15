@@ -1,0 +1,166 @@
+{
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Communications Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Communications Agent",
+      "read": 1,
+      "if_owner": 1
+    }
+  ],
+  "doctype": "DocType",
+  "name": "CH Interaction",
+  "module": "Contact Hub",
+  "custom": 0,
+  "engine": "InnoDB",
+  "track_changes": 0,
+  "fields": [
+    {
+      "fieldname": "contact",
+      "fieldtype": "Link",
+      "label": "Contact",
+      "options": "Contact",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "channel",
+      "fieldtype": "Select",
+      "label": "Channel",
+      "options": "Call\nSMS\nChat\nNote",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "direction",
+      "fieldtype": "Select",
+      "label": "Direction",
+      "options": "Inbound\nOutbound\nInternal",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Queued\nSending\nAccepted\nSent to network\nDelivered\nDelivery unknown\nFailed\nDialing\nRinging\nIn progress\nCompleted\nMissed\nBusy\nCanceled\nReceived\nLogged",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "agent",
+      "fieldtype": "Link",
+      "label": "Agent",
+      "options": "User",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "phone",
+      "fieldtype": "Data",
+      "label": "Phone"
+    },
+    {
+      "fieldname": "content",
+      "fieldtype": "Long Text",
+      "label": "Content"
+    },
+    {
+      "fieldname": "provider",
+      "fieldtype": "Data",
+      "label": "Provider"
+    },
+    {
+      "fieldname": "provider_reference",
+      "fieldtype": "Data",
+      "label": "Provider Reference"
+    },
+    {
+      "fieldname": "client_reference",
+      "fieldtype": "Data",
+      "label": "Client Reference",
+      "unique": 1
+    },
+    {
+      "fieldname": "chat_session",
+      "fieldtype": "Link",
+      "label": "Chat Session",
+      "options": "CH Chat Session"
+    },
+    {
+      "fieldname": "started_at",
+      "fieldtype": "Datetime",
+      "label": "Started At"
+    },
+    {
+      "fieldname": "answered_at",
+      "fieldtype": "Datetime",
+      "label": "Answered At"
+    },
+    {
+      "fieldname": "ended_at",
+      "fieldtype": "Datetime",
+      "label": "Ended At"
+    },
+    {
+      "fieldname": "duration",
+      "fieldtype": "Int",
+      "label": "Duration (seconds)"
+    },
+    {
+      "fieldname": "server_verified",
+      "fieldtype": "Check",
+      "label": "Server Verified",
+      "read_only": 1
+    },
+    {
+      "fieldname": "pbx_channel",
+      "fieldtype": "Data",
+      "label": "Pbx Channel",
+      "read_only": 1
+    },
+    {
+      "fieldname": "recording_authorized",
+      "fieldtype": "Check",
+      "label": "Recording Authorized",
+      "read_only": 1
+    },
+    {
+      "fieldname": "error_detail",
+      "fieldtype": "Small Text",
+      "label": "Error Detail",
+      "read_only": 1
+    }
+  ],
+  "field_order": [
+    "contact",
+    "channel",
+    "direction",
+    "status",
+    "agent",
+    "phone",
+    "content",
+    "provider",
+    "provider_reference",
+    "client_reference",
+    "chat_session",
+    "started_at",
+    "answered_at",
+    "ended_at",
+    "duration",
+    "server_verified",
+    "pbx_channel",
+    "recording_authorized",
+    "error_detail"
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "autoname": "hash"
+}
