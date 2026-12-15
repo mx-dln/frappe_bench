@@ -1,0 +1,35 @@
+# Installed dependencies and environments
+env/
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.cache/
+.yarn/cache/
+
+# Site databases, uploads, runtime configuration and secrets
+/sites/
+/config/
+/logs/
+/flow-server/
+*.log
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+
+# Generated assets
+/apps/frappe/frappe/public/dist/
+/apps/frappe/frappe/public/studio/assets/
+/apps/frappe/frappe/public/flow/
+/apps/frappe/studio/dist/
+/apps/frappe/flow/dist/
+.DS_Store
+Thumbs.db

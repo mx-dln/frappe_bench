@@ -1,0 +1,11 @@
+{
+  "upstream": "https://github.com/frappe/frappe.git",
+  "branch": "version-16",
+  "commit": "314dec450f578db4f4cd1987b152563648b32010",
+  "version": "16.65.0",
+  "bench_version": "5.31.1",
+  "python": "3.14",
+  "node": "24",
+  "mariadb": "11.8",
+  "redis": "6+"
+}
