@@ -7,6 +7,9 @@ The app is separate from Frappe core and uses MariaDB through Frappe DocTypes.
 ## What is implemented
 
 - Contact form conversation panel and a unified Desk page at `/desk/communications`.
+- The Contact page itself has contact details beside the conversation on desktop;
+  on smaller screens the conversation appears first. Its Conversations button
+  focuses the embedded composer without navigating away from the contact.
 - SMS, email, chat, note, and call history linked to each contact.
 - Browser SIP registration, incoming calls, outgoing calls, dial pad, DTMF,
   mute, hangup, and a phone panel that survives Desk navigation.

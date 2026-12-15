@@ -1,0 +1,94 @@
+.ch-contact-workspace {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) minmax(420px, 1.7fr);
+    align-items: start;
+    gap: 16px;
+    padding: 0 0 16px;
+}
+.ch-contact-details {
+    min-width: 0;
+    max-height: max(640px, calc(100dvh - 180px));
+    overflow-y: auto;
+    border: 1px solid #e9edf2;
+    border-radius: 12px;
+    background: #fff;
+}
+.ch-contact-details-title {
+    font-size: 13px;
+    font-weight: 650;
+    margin: 0;
+    padding: 17px 18px 6px;
+    color: #64748b;
+}
+.ch-contact-details .form-section {
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    min-width: 0;
+}
+.ch-contact-details .section-body {
+    display: flex;
+    flex-direction: column;
+}
+.ch-contact-details .form-column {
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+}
+.ch-contact-details .form-grid {
+    overflow-x: auto;
+}
+.ch-contact-conversation {
+    min-width: 0;
+    width: 100%;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.ch-contact-conversation > .section-head {
+    display: none;
+}
+.ch-contact-conversation .form-column {
+    padding: 0;
+    width: 100%;
+}
+.ch-contact-conversation .frappe-control[data-fieldname="custom_contact_hub"] {
+    margin: 0;
+}
+.ch-contact-conversation .ch-shell.embedded {
+    margin: 0;
+    min-height: 640px;
+    height: max(640px, calc(100dvh - 180px));
+    max-height: 860px;
+}
+.ch-contact-conversation .ch-toolbar {
+    padding: 16px;
+    flex-wrap: wrap;
+}
+.ch-contact-conversation .ch-thread {
+    padding: 20px 16px;
+}
+.ch-contact-conversation .ch-composer {
+    margin: 0 12px 12px;
+}
+.ch-contact-conversation .ch-compose-footer > span {
+    max-width: 55%;
+}
+@media (max-width: 1100px) {
+    .ch-contact-workspace {
+        display: flex;
+        flex-direction: column;
+    }
+    .ch-contact-conversation {
+        order: -1;
+    }
+    .ch-contact-details {
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+    }
+    .ch-contact-conversation .ch-shell.embedded {
+        height: 620px;
+        min-height: 620px;
+    }
+}
